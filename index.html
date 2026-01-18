@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para você</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      background: radial-gradient(circle at top, #fff1f7, #ff9a9e, #f857a6);
+      animation: hue 10s ease-in-out infinite alternate;
+      overflow-x: hidden;
+    }
+
+    @keyframes hue {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(12deg); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      border: none;
+      color: #fff;
+      padding: 1rem 2.2rem;
+      font-size: clamp(1rem, 4vw, 1.1rem);
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+    }
+
+    /* Envelope */
+    .envelope {
+      width: 100%;
+      max-width: 320px;
+      height: 220px;
+      margin: 0 auto 2rem;
+      display: none;
+      perspective: 1200px;
+      animation: appear .8s ease forwards;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px) scale(.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .envelope-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fff, #f6f6f6);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(135deg, #ffb3c6, #ff8fab);
+      transform-origin: top;
+      border-radius: 18px 18px 0 0;
+    }
+
+    .open .flap {
+      animation: openFlap 1.2s ease forwards;
+    }
+
+    @keyframes openFlap {
+      to { transform: rotateX(-160deg); }
+    }
+
+    .letter {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      height: 85%;
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      opacity: 0;
+    }
+
+    .open .letter {
+      animation: pullLetter 1.4s cubic-bezier(.19,1,.22,1) forwards;
+      animation-delay: .6s;
+    }
+
+    @keyframes pullLetter {
+      to {
+        transform: translateX(-50%) translateY(-40px);
+        opacity: 1;
+      }
+    }
+
+    /* Conteúdo */
+    .content {
+      display: none;
+      width: 100%;
+      background: white;
+      padding: clamp(1.6rem, 5vw, 2.4rem);
+      border-radius: 26px;
+      box-shadow: 0 30px 70px rgba(0,0,0,.4);
+      animation: contentIn 1.2s cubic-bezier(.19,1,.22,1) forwards;
+    }
+
+    @keyframes contentIn {
+      from { opacity: 0; transform: translateY(20px) scale(.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .content h1 {
+      font-size: clamp(1.4rem, 5vw, 1.7rem);
+      margin-top: 0;
+    }
+
+    .content p {
+      font-size: clamp(1rem, 4vw, 1.1rem);
+      line-height: 1.6;
+    }
+
+    .emojis {
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      margin-top: 1.4rem;
+      animation: float 2.6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="envelope" id="envelope">
+      <div class="envelope-base"></div>
+      <div class="flap"></div>
+      <div class="letter"></div>
+    </div>
+
+    <button id="openBtn">Abre a surpresa ai</button>
+
+    <div class="content" id="content">
+      <h1>Opaaa, e aí? 😎</h1>
+      <p>
+        Parei pra pensar um pouco e percebi como o trabalho, a faculdade e a correria do dia a dia vivem tentando roubar nossa atenção.<br />
+        No meio de tanta coisa, às vezes a gente acaba esquecendo do que realmente importa.<br /><br />
+
+        E foi exatamente por isso que eu resolvi fazer essa página kkkk. Do nada mesmo, só pra te lembrar do quanto você é incrível e de tudo o que vem conquistando.<br />
+        Sua dedicação, sua gentileza e essa coragem absurda que você tem são de outro nível.<br />
+        Sério… você não só superou as expectativas de todo mundo, como deixou geral no chinelo 😄<br /><br />
+
+        Essa mensagem é pra você,<br />
+        a garota extraordinária.<br /><br />
+
+        Então quando sobrar um tempinho bora colocar o papo em dia kkkk 😉
+      </p>
+
+      <div class="emojis">💌🌷✨</div>
+    </div>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById("openBtn");
+    const envelope = document.getElementById("envelope");
+    const content = document.getElementById("content");
+
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      envelope.style.display = "block";
+      envelope.classList.add("open");
+
+      setTimeout(() => {
+        envelope.style.display = "none";
+        content.style.display = "block";
+      }, 2200);
+    });
+  </script>
+</body>
+</html>
